@@ -1,0 +1,8 @@
+pandas
+openpyxl
+xlrd
+pypdf
+reportlab
+fastapi
+uvicorn
+python-multipart

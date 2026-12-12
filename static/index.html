@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="oscuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Mensual de Horas</title>
+    <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+
+<header class="barra">
+    <div class="marca">
+        <span class="logo">H</span>
+        <div>
+            <h1>Reporte de Horas</h1>
+            <p>Reporte mensual de horas</p>
+        </div>
+    </div>
+    <div class="acciones">
+        <button id="btn-tema" class="icono" title="Cambiar tema">☀</button>
+        <button id="btn-salir" class="icono salir" title="Cerrar el programa">✕</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- 1. Quién sos -->
+    <section class="tarjeta">
+        <h2><span class="paso">1</span> ¿Quién es el reporte?</h2>
+        <div class="fila-buscar">
+            <input type="text" id="buscar" placeholder="Escribí tu nombre o tu cédula..."
+                   autocomplete="off" spellcheck="false">
+        </div>
+        <div id="resultado-busqueda" class="aviso oculto"></div>
+    </section>
+
+    <!-- 2. Mes -->
+    <section class="tarjeta">
+        <h2><span class="paso">2</span> ¿Qué mes se está reportando?</h2>
+        <input type="text" id="mes" placeholder="Ej: AGOSTO 2026" class="ancho">
+    </section>
+
+    <!-- 3. Turnos -->
+    <section class="tarjeta">
+        <h2><span class="paso">3</span> Marcá los turnos</h2>
+        <p class="ayuda">Hacé clic en el día y elegí la jornada. Clic de nuevo para borrarlo.</p>
+
+        <div class="jornadas" id="jornadas">
+            <button class="jornada" data-codigo="D"><b>D</b><span>Día · 12h</span></button>
+            <button class="jornada" data-codigo="N"><b>N</b><span>Noche · 12h</span></button>
+            <button class="jornada" data-codigo="M"><b>M</b><span>Mañana · 6h</span></button>
+            <button class="jornada" data-codigo="T"><b>T</b><span>Tarde · 6h</span></button>
+            <button class="jornada" data-codigo="MN"><b>M/N</b><span>Mñ/Noche · 18h</span></button>
+        </div>
+
+        <div class="calendario" id="calendario"></div>
+
+        <label class="extra-fila">
+            <input type="checkbox" id="vobo">
+            <span>Los días marcados son turno <b>extra</b> (se escribe el Vo.Bo. en el formato)</span>
+        </label>
+
+        <div class="resumen">
+            <span>Días marcados: <b id="total-dias">0</b></span>
+            <span class="separador">·</span>
+            <span>Total: <b id="total-horas">0</b> horas</span>
+        </div>
+    </section>
+
+    <!-- 4. Generar -->
+    <section class="tarjeta acciones-final">
+        <div class="datos-persona">
+            <div><label>Nombre</label><input type="text" id="nombre" placeholder="Tu nombre"></div>
+            <div><label>Cédula</label><input type="text" id="cedula" placeholder="Se llena sola"></div>
+            <div><label>Servicio</label><input type="text" id="servicio" placeholder="URG ADULTOS"></div>
+        </div>
+        <button id="btn-generar" class="principal">Generar PDF</button>
+    </section>
+
+    <!-- Extras -->
+    <details class="tarjeta extra">
+        <summary>¿Los turnos vienen en un Excel?</summary>
+        <p class="ayuda">Subilo y el programa te arma los turnos de cada quien. También podés
+           generar todos de una sola vez con la clave de administrador.</p>
+        <div class="fila-excel">
+            <input type="file" id="excel" accept=".xlsx,.xls">
+            <button id="btn-generar-todos" class="secundario" disabled>Generar todos</button>
+        </div>
+        <div id="resultado-excel" class="aviso oculto"></div>
+    </details>
+
+</main>
+
+<div id="aviso-flotante" class="flotante oculto"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
